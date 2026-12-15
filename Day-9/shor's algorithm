@@ -1,1 +1,115 @@
+Shor's Algorithm – Detailed Explanation (20 Marks)
+1. Introduction
 
+Shor's Algorithm is a quantum algorithm developed by Peter Shor in 1994. It is mainly used to find the prime factors of a large number. Prime factorization means dividing a given number into smaller prime numbers. In a classical computer, finding the prime factors of very large numbers takes a lot of time. But Shor's Algorithm uses quantum computing to perform this task much faster. It is an important algorithm in quantum computing because it can solve certain mathematical problems faster than classical computers.
+
+2. Basic Principle of Shor's Algorithm
+
+Shor's Algorithm works based on quantum superposition, quantum interference and Quantum Fourier Transform (QFT). Quantum superposition allows a quantum computer to represent many possible states at the same time. Quantum interference helps to identify useful results. Quantum Fourier Transform is used to find the period of a mathematical function. By finding this period, the algorithm can calculate the prime factors of a given number.
+
+3. Working of Shor's Algorithm
+
+First, a large composite number N is selected. The main aim is to find the prime factors of N. Next, a random number a is selected such that a is smaller than N and has no common factor with N other than 1. This is checked using the Greatest Common Divisor (GCD). If the GCD of a and N is greater than 1, that GCD itself gives a factor of N. Otherwise, the algorithm continues.
+
+Next, a mathematical function is created using modular arithmetic. The function is represented as:
+\[
+f(x)=a^x \bmod N
+\]
+Here, a is the selected number, x is the input value and N is the number to be factorized. This function produces repeated values after a certain interval. This interval is called the period of the function.
+
+After that, quantum superposition is created by applying Hadamard gates to the qubits. This allows the quantum computer to represent different input values at the same time. Then the modular exponentiation operation is performed to calculate the function values.
+
+Next, the Quantum Fourier Transform (QFT) is applied to the quantum state. QFT helps to identify the period of the function by finding the repeating pattern in the output. After measurement, the result is used with classical mathematical calculations to estimate the period r.
+
+Once the period r is found, the algorithm checks whether r is an even number. If r is even, the following formula is used:
+\[
+a^{r/2}-1
+\]
+and
+\[
+a^{r/2}+1
+\]
+Then the Greatest Common Divisor (GCD) is calculated between these values and N to obtain the factors. If the calculated values give non-trivial factors, the prime factorization is completed. If they do not give useful factors, another value of a is selected and the process is repeated.
+
+4. Mathematical Representation
+
+The main mathematical function used in Shor's Algorithm is:
+\[
+f(x)=a^x \bmod N
+\]
+The period is represented as:
+\[
+f(x+r)=f(x)
+\]
+Here, r is the period of the function.
+
+The prime factors are calculated using:
+\[
+p=\gcd(a^{r/2}-1,N)
+\]
+\[
+q=\gcd(a^{r/2}+1,N)
+\]
+Here, p and q represent the factors of N, when the selected values satisfy the required conditions.
+
+5. Example of Shor's Algorithm
+
+Let us take N = 15. The aim is to find the prime factors of 15.
+
+First, select a = 2.
+
+The function is:
+\[
+f(x)=2^x\bmod 15
+\]
+The values are:
+x	\(2^x \bmod 15\)
+0	1
+1	2
+2	4
+3	8
+4	1
+5	2
+The values repeat after 4 steps. Therefore, the period is:
+\[
+r=4
+\]
+Now calculate:
+\[
+2^{r/2}=2^2=4
+\]
+\[
+p=\gcd(4-1,15)=\gcd(3,15)=3
+\]
+\[
+q=\gcd(4+1,15)=\gcd(5,15)=5
+\]
+Therefore, the prime factors of 15 are:
+\[
+\boxed{15=3\times5}
+\]
+6. Advantages of Shor's Algorithm
+
+Shor's Algorithm can factorize large numbers much faster than known classical algorithms. It uses quantum parallelism and Quantum Fourier Transform to find the period of a function. It is useful in quantum computing research and helps scientists understand the power of quantum computers.
+
+7. Applications of Shor's Algorithm
+
+Shor's Algorithm is mainly used for prime factorization of large numbers. It is important in cryptography because many encryption systems, such as RSA, depend on the difficulty of factoring large numbers. It is also useful in quantum computing research, mathematical problem solving and studying the security of existing encryption methods.
+
+8. Disadvantages of Shor's Algorithm
+
+Shor's Algorithm requires a powerful quantum computer with a large number of reliable qubits. Quantum computers are difficult to build and maintain. Noise and errors can affect the calculations. It is not easy to implement for very large numbers using present-day quantum hardware. It also creates a security challenge for classical public-key encryption systems such as RSA.
+
+9. Conclusion
+
+Shor's Algorithm is an important quantum algorithm used to find the prime factors of large numbers. It works using quantum superposition, modular arithmetic and Quantum Fourier Transform. It can solve the prime factorization problem much faster than known classical algorithms on a sufficiently capable fault-tolerant quantum computer. Therefore, Shor's Algorithm plays an important role in quantum computing and modern cryptography.
+Important points to remember for exams
+1. Developed by: Peter Shor in 1994.
+2. Main purpose: Prime factorization.
+3. Main technique: Quantum Fourier Transform (QFT).
+4. Mathematical function: \(f(x)=a^x\bmod N\).
+5. Important concept: Period finding.
+6. Application: Cryptography and RSA security.
+Simple difference:
+- Grover's Algorithm – Used for searching an item.
+- Shor's Algorithm – Used for finding prime factors of a number.
