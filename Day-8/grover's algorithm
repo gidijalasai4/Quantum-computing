@@ -1,0 +1,80 @@
+Grover's Algorithm – Detailed Explanation (20 Marks)
+1. Introduction
+
+Grover's Algorithm is a quantum search algorithm developed by Lov Grover in 1996. It is used to find a particular item from an unsorted database. In a classical computer, searching an item may take many steps because it checks items one by one. But Grover's Algorithm uses quantum computing to search faster. It can find a target item in approximately \(\sqrt{N}\) searches, where N is the total number of items.
+
+2. Basic Principle of Grover's Algorithm
+
+Grover's Algorithm works based on three important concepts: quantum superposition, Oracle operation and Diffusion operator. Quantum superposition means a quantum computer can represent multiple possible states at the same time. The Oracle identifies the correct answer by changing its phase. The Diffusion operator increases the probability of getting the correct answer. By repeating these operations, the probability of finding the target item increases.
+
+3. Working of Grover's Algorithm
+
+First, all qubits are initialized to the state \(|0\rangle\). This means all qubits start with zero values. Next, Hadamard gates are applied to all qubits. These gates create an equal superposition of all possible states. For example, if we use 2 qubits, four possible states are created. They are |00⟩, |01⟩, |10⟩ and |11⟩. Each state has an equal probability of being measured.
+
+After that, the Oracle operation is applied. The Oracle identifies the required target state and changes its phase from positive to negative. For example, if |11⟩ is the target state, the Oracle changes the phase of |11⟩ while keeping the other states unchanged. In this way, the correct answer is marked.
+
+Next, the Diffusion operator is applied. It increases the amplitude of the target state and decreases the amplitudes of the other states. This process is called amplitude amplification. As a result, the probability of measuring the correct answer becomes higher.
+
+The Oracle and Diffusion operations are repeated several times to increase the probability of finding the target state. Finally, measurement is performed on the qubits. The measured output gives the required target item with high probability.
+
+4. Mathematical Representation
+
+The initial superposition state is represented as:
+\[
+|s\rangle=\frac{1}{\sqrt{N}}
+\sum_{x=0}^{N-1}|x\rangle
+\]
+Here, N represents the total number of items and x represents each possible state.
+
+The Oracle operation is represented as:
+\[
+O_f|x\rangle=(-1)^{f(x)}|x\rangle
+\]
+It changes the phase of the target state.
+
+The Diffusion operator is represented as:
+\[
+D=2|s\rangle\langle s|-I
+\]
+It increases the amplitude of the target state.
+
+The Grover iteration is represented as:
+\[
+G=DO_f
+\]
+It means one iteration consists of an Oracle operation followed by a Diffusion operator.
+
+5. Number of Iterations
+
+The approximate number of iterations required in Grover's Algorithm is:
+\[
+R\approx\frac{\pi}{4}\sqrt{N}
+\]
+Here, R represents the number of iterations and N represents the total number of items.
+
+For example, if there are 100 items:
+\[
+R\approx\frac{\pi}{4}\sqrt{100}
+\]
+\[
+R\approx 7.85
+\]
+Therefore, approximately 8 iterations are required.
+
+6. Advantages of Grover's Algorithm
+
+Grover's Algorithm searches faster than classical search for unsorted databases. It reduces the number of search operations and uses quantum superposition to process multiple possible states. It increases the probability of finding the correct answer and is useful in quantum computing applications.
+
+7. Applications of Grover's Algorithm
+
+Grover's Algorithm is used in database searching to find a particular record from a large amount of data. It is useful in cryptography to speed up brute-force searching. It can also be applied to optimization problems, artificial intelligence and searching large solution spaces.
+
+8. Disadvantages of Grover's Algorithm
+
+It requires a quantum computer to perform the operations. Quantum computers are difficult and expensive to build. Noise and hardware errors can affect the results. It provides a quadratic speedup but not an exponential speedup. It also requires a suitable Oracle to identify the target state.
+
+9. Conclusion
+
+Grover's Algorithm is an important quantum search algorithm. It uses quantum superposition, Oracle operation and Diffusion operator to find a target item from an unsorted database. It reduces the search time compared to classical searching and provides a quadratic speedup. Therefore, it is an important algorithm in quantum computing.
+
+Important point to remember: Grover's Algorithm = Initialization + Hadamard Gate + Oracle + Diffusion Operator + Repetition + Measurement.
